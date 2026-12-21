@@ -16,11 +16,14 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir "$tmp/image" "$mount"
-ditto --noqtn Reelholt.app "$tmp/image/Reelholt.app"
+ditto --noqtn --noextattr --norsrc Reelholt.app "$tmp/image/Reelholt.app"
 ln -s /Applications "$tmp/image/Applications"
 codesign --verify --strict --deep "$tmp/image/Reelholt.app"
-hdiutil makehybrid -hfs -hfs-volume-name Reelholt -o "$tmp/raw.dmg" "$tmp/image"
-hdiutil convert "$tmp/raw.dmg" -format UDZO -imagekey zlib-level=9 -o "$tmp/$name"
+if ! hdiutil create -fs HFS+ -volname Reelholt -srcfolder "$tmp/image" -format UDZO -imagekey zlib-level=9 "$tmp/$name"; then
+    if [[ "${GITHUB_ACTIONS:-}" == true ]]; then exit 1; fi
+    hdiutil makehybrid -hfs -hfs-volume-name Reelholt -o "$tmp/raw.dmg" "$tmp/image"
+    hdiutil convert "$tmp/raw.dmg" -format UDZO -imagekey zlib-level=9 -o "$tmp/$name"
+fi
 hdiutil verify "$tmp/$name"
 if hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$tmp/$name"; then
     mounted=yes

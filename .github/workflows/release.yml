@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Read release version
@@ -34,7 +34,6 @@ jobs:
           echo "DMG=Reelholt-$version-arm64.dmg" >> "$GITHUB_ENV"
       - name: Build and verify disk image
         run: |
-          command -v 7zz >/dev/null || brew install sevenzip
           ./build-dmg.sh
           shasum -a 256 "$DMG" > "$DMG.sha256"
       - name: Publish new versions
