@@ -1,0 +1,14 @@
+[
+  {"name":"YouTube","hosts":["youtube.com","youtu.be"],"hint":"Videos, Shorts and music playlists"},
+  {"name":"Instagram","hosts":["instagram.com"],"hint":"Reels and video posts"},
+  {"name":"Facebook","hosts":["facebook.com","fb.com","fb.watch"],"hint":"Videos and reels"},
+  {"name":"X","hosts":["x.com","twitter.com"],"hint":"Video posts"},
+  {"name":"Reddit","hosts":["reddit.com","redditmedia.com","redd.it"],"hint":"Video posts"},
+  {"name":"Pinterest","hosts":["pin.it","pinterest.com","pinterest.in","pinterest.co.in","pinterest.co.uk","pinterest.ca","pinterest.com.au","pinterest.fr","pinterest.de","pinterest.ch","pinterest.jp","pinterest.cl","pinterest.it","pinterest.nz","pinterest.ru","pinterest.at","pinterest.pt","pinterest.co.kr","pinterest.es","pinterest.com.mx","pinterest.dk","pinterest.ph","pinterest.th","pinterest.com.uy","pinterest.co","pinterest.nl","pinterest.info","pinterest.kr","pinterest.ie","pinterest.vn","pinterest.com.vn","pinterest.ec","pinterest.mx","pinterest.pe","pinterest.co.at","pinterest.hu","pinterest.co.nz","pinterest.id","pinterest.com.ec","pinterest.com.py","pinterest.tw","pinterest.be","pinterest.uk","pinterest.com.bo","pinterest.com.pe"],"hint":"Video pins"},
+  {"name":"SoundCloud","hosts":["soundcloud.com","snd.sc"],"hint":"Audio tracks"},
+  {"name":"Twitch","hosts":["twitch.tv"],"hint":"Clips and recorded streams"},
+  {"name":"Vimeo","hosts":["vimeo.com"],"hint":"Videos and player links"},
+  {"name":"Snapchat","hosts":["snapchat.com"],"hint":"Public Spotlight videos"},
+  {"name":"LinkedIn","hosts":["linkedin.com","lnkd.in"],"hint":"Public video posts"},
+  {"name":"Spotify","hosts":["open.spotify.com","spotify.link","spotify.app.link","spotifylinks.app.link"],"hint":"Tracks, albums and playlists"}
+]

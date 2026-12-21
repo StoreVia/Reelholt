@@ -1,0 +1,54 @@
+name: Build and release macOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reelholt-release
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read release version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          test "$(uname -m)" = arm64
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "DMG=Reelholt-$version-arm64.dmg" >> "$GITHUB_ENV"
+      - name: Build and verify disk image
+        run: |
+          command -v 7zz >/dev/null || brew install sevenzip
+          ./build-dmg.sh
+          shasum -a 256 "$DMG" > "$DMG.sha256"
+      - name: Publish new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Keeping the original files."
+            exit 0
+          fi
+          gh release create "$tag" "$DMG" "$DMG.sha256" \
+            --target "$GITHUB_SHA" --title "Reelholt $VERSION" \
+            --notes "Apple silicon · macOS 14 or later. Ad-hoc signed and not notarized. See the README for setup and permitted use." \
+            --generate-notes
