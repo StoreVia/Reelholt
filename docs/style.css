@@ -34,14 +34,13 @@ p { color: var(--muted); text-wrap: pretty }
 .hero p { margin: 22px auto 29px; font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.025em; line-height: 1.42; color: #c0bfca }
 .download { width: fit-content; margin: auto; padding: 14px 25px; border-radius: 15px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: white; gap: 10px; background: linear-gradient(175deg,#8c73ff,#6345ec 70%); box-shadow: inset 0 1px 1px #ffffff4a,0 8px 32px #6544ed36 }
 .download:hover { transform: translateY(-2px); filter: brightness(1.12) }
-.specs { margin: 14px auto 52px; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px }
+.specs { margin: 12px auto 30px; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px }
 .specs i { width: 3px; height: 3px; background: currentColor; border-radius: 100% }
 .window { position: relative; border-radius: 16px; border: 1px solid #ffffff38; box-shadow: 0 30px 70px #0007; background: #191919 }
 .window img { width: 100%; border-radius: inherit }
 .window:before { content: ""; position: absolute; top: 1.7%; left: 2%; width: 1.18%; aspect-ratio: 1; border-radius: 50%; background: #ff6059; box-shadow: 1.95cqw 0 #ffbd44,3.9cqw 0 #2ac840; z-index: 1 }
 .window { container-type: inline-size }
-.hero .window { max-width: 1026px; margin: auto; isolation: isolate }
-.hero .window:after { content: ""; position: absolute; inset: -14% -5%; z-index: -1; background: radial-gradient(ellipse at 45% 42%,#8d65ff99,transparent 67%),radial-gradient(ellipse at 76% 50%,#40339566,transparent 55%); pointer-events: none }
+.hero .window { max-width: 1026px; margin: auto }
 h2 { font-size: clamp(35px, 4.5vw, 60px); letter-spacing: -.055em }
 .sites { padding: 92px 0 100px }
 .sites h2 { font-size: clamp(26px,3vw,38px); letter-spacing: -.04em }
@@ -81,7 +80,7 @@ footer div { flex-wrap: wrap; gap: 20px }
   .small { display: block }
   h1 { font-size: clamp(50px, 14.5vw, 76px) }
   .hero p { max-width: 26em }
-  .specs { font-size: 12px; gap: 7px; margin-bottom: 36px }
+  .specs { font-size: 12px; gap: 7px; margin-bottom: 26px }
   .sites { padding: 58px 0 }
   .sites img { border-radius: 7px; margin: 20px auto }
   .sites p { font-size: 15px }

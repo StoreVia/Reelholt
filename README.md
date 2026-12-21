@@ -37,6 +37,8 @@ Double-click the title bar to expand or restore the window. Switch workspaces wi
 3. Open the disk image and drag Reelholt into Applications. Builds are ad-hoc signed and have no Apple notarization. macOS may block launch. If you cannot verify the download, build from source.
 4. On first launch, review the download sizes and install the required tools. Add optional modules later in **Modules**.
 
+In Reelholt 1.0.1 and later, open **Settings → Check for Updates** to compare your version with the latest stable GitHub release. Download the new DMG, quit Reelholt and replace the app in Applications.
+
 ### What stays on your Mac
 
 Reelholt installs private copies of Node.js, Python, yt-dlp, FFmpeg, FFprobe and Pillow under `~/Library/Application Support/Reelholt/Runtime-v1/arm64/`. Optional downloads include aria2, Whisper, Demucs and Real-ESRGAN. Some models download weights on first use. Installed tools and saved files remain after quitting.

@@ -2,6 +2,25 @@ import AppKit
 @main struct QueueSmoke {
     static func main() throws {
         prefs.register(defaults:["parallel":2,"threads":2,"hardware":false,"awake":false])
+        let update = try JSONDecoder().decode(AppRelease.self,from:Data("""
+        {"tag_name":"v1.10","draft":false,"prerelease":false,"assets":[{"name":"Reelholt-1.10-arm64.dmg","size":3000000}]}
+        """.utf8))
+        let newer = try update.isNewer(than:"1.9.3")
+        let equal = try update.isNewer(than:"1.10.0")
+        let older = try update.isNewer(than:"2.0")
+        precondition(newer && !equal && !older)
+        if Runtime.arch == "arm64" {
+            precondition(update.installer?.url.absoluteString == "https://github.com/StoreVia/Reelholt/releases/download/v1.10/Reelholt-1.10-arm64.dmg")
+        }
+        let missing = AppRelease(tag_name:"v1.0.1",draft:false,prerelease:false,assets:[])
+        let patch = try missing.isNewer(than:"1.0")
+        precondition(patch && missing.installer == nil)
+        for invalid in ["v1.2-beta","1..2","1.2/other","1"] {
+            precondition((try? AppRelease.components(invalid)) == nil)
+        }
+        let beta = AppRelease(tag_name:"v1.1",draft:false,prerelease:true,assets:[])
+        precondition((try? beta.isNewer(than:"1.0")) == nil)
+        print("Stable release checks, numeric version ordering and installer matching passed")
         precondition(MediaSite.all.count == 12)
         for site in MediaSite.all {
             for host in site.hosts {
