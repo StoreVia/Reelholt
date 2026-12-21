@@ -27,10 +27,14 @@ Run the workspace test from a logged-in Mac session to exercise native window re
 
 By submitting a contribution, you confirm you have authority to grant the maintainers permission to use, modify and distribute it as part of Reelholt. Discuss any different terms before submitting.
 
+## Website
+
+GitHub Pages serves `docs/` from `main`. Preview it with `python3 -m http.server 8000 --directory docs`. Use relative asset paths so links work under `/Reelholt/`. The download button falls back to the GitHub Releases page if the latest release cannot be fetched.
+
 ## Releases
 
 The version is stored in [Info.plist](Info.plist). Update both the marketing version and build number for a new release. Use a numeric marketing version such as `1.0` or `1.0.1`.
 
-A push to `main` runs the [macOS release workflow](.github/workflows/release.yml). It builds the Apple silicon application, validates the disk image and publishes a new version with a SHA-256 file. Existing releases are left intact. Maintainers can also run the workflow manually on `main`.
+A push to `main` that changes more than documentation runs the [macOS release workflow](.github/workflows/release.yml). It builds the Apple silicon application, validates the disk image and publishes a new version with a SHA-256 file. Existing releases are left intact. Maintainers can also run the workflow manually on `main`.
 
 For a local release check, run `./build-dmg.sh`. Verify the app launches, first-run setup finishes, a small export succeeds and quitting stops its workers. Keep signing credentials outside the repository.

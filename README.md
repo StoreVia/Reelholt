@@ -2,11 +2,11 @@
   <img src="Assets/Reelholt.png" width="100" alt="Reelholt app icon">
   <h1>Reelholt</h1>
   <p>Download a playlist, cut a clip, or convert a folder of media on your Mac.</p>
-  <p><a href="https://github.com/StoreVia/Reelholt/releases/latest"><strong>Download for Mac</strong></a> &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a> &nbsp; · &nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
+  <p><a href="https://storevia.github.io/Reelholt/">Website</a> &nbsp; · &nbsp; <a href="https://github.com/StoreVia/Reelholt/releases/latest"><strong>Download for Mac</strong></a> &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a> &nbsp; · &nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
   <p>Apple silicon &nbsp; · &nbsp; macOS 14 or later &nbsp; · &nbsp; SwiftUI</p>
 </div>
 
-![Reelholt downloader in dark mode with the media tools sidebar](.github/images/reelholt.png)
+![Reelholt downloader in dark mode with the media tools sidebar](docs/assets/reelholt.png)
 
 ## From link to finished file
 
@@ -24,7 +24,7 @@ Double-click the title bar to expand or restore the window. Switch workspaces wi
 
 ## Supported links
 
-![YouTube, YouTube Music, Spotify, Instagram, Facebook, X, Reddit, Pinterest, SoundCloud, Twitch, Vimeo, Snapchat and LinkedIn](.github/images/platforms.png)
+![YouTube, YouTube Music, Spotify, Instagram, Facebook, X, Reddit, Pinterest, SoundCloud, Twitch, Vimeo, Snapchat and LinkedIn](docs/assets/platforms.png)
 
 **Playlists** · YouTube, YouTube Music and Spotify. Spotify links supply public track and album information. Review the suggested YouTube Music recordings before exporting. Reelholt does not extract audio from Spotify. Matches can vary by recording and region.
 
