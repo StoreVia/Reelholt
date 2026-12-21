@@ -11,7 +11,7 @@
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, ol { margin: 0 }
-body { overflow-x: clip }
+body { overflow-x: hidden }
 img { display: block; max-width: 100%; height: auto }
 svg { width: 20px; height: 20px; fill: currentColor }
 a { text-decoration: none; color: var(--purple); transition: color .2s, background-color .2s, transform .2s }
@@ -41,7 +41,7 @@ p { color: var(--muted); text-wrap: pretty }
 .window:before { content: ""; position: absolute; top: 1.7%; left: 2%; width: 1.18%; aspect-ratio: 1; border-radius: 50%; background: #ff6059; box-shadow: 1.95cqw 0 #ffbd44,3.9cqw 0 #2ac840; z-index: 1 }
 .window { container-type: inline-size }
 .hero .window { max-width: 1026px; margin: auto; isolation: isolate }
-.hero .window:after { content: ""; position: absolute; inset: -14% -12%; z-index: -1; background: radial-gradient(ellipse at 45% 42%,#8d65ff99,transparent 67%),radial-gradient(ellipse at 76% 50%,#40339566,transparent 55%); pointer-events: none }
+.hero .window:after { content: ""; position: absolute; inset: -14% -5%; z-index: -1; background: radial-gradient(ellipse at 45% 42%,#8d65ff99,transparent 67%),radial-gradient(ellipse at 76% 50%,#40339566,transparent 55%); pointer-events: none }
 h2 { font-size: clamp(35px, 4.5vw, 60px); letter-spacing: -.055em }
 .sites { padding: 92px 0 100px }
 .sites h2 { font-size: clamp(26px,3vw,38px); letter-spacing: -.04em }
